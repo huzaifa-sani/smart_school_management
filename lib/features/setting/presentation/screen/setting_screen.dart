@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+import '../../../../../../config/route/app_routes.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import '../../../../component/pop_up/common_pop_menu.dart';
+import '../../../../component/text/common_text.dart';
+import '../controller/setting_controller.dart';
+import '../../../../../../utils/constants/app_string.dart';
+import '../widgets/setting_item.dart';
+
+class SettingScreen extends StatelessWidget {
+
+  const SettingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      /// AppBar
+      appBar: AppBar(
+        title: const CommonText(
+          text: AppString.settings,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+
+      /// Body
+      body: GetBuilder<SettingController>(
+        builder: (controller) {
+          return SingleChildScrollView(
+            padding: .symmetric(horizontal: 20.w, vertical: 24.h),
+            child: Column(
+              children: [
+
+                SettingItem(
+                  title: AppString.changePassword,
+                  iconData: Icons.lock_outline,
+                  onTap: () => Get.toNamed(AppRoutes.changePassword),
+                ),
+
+                SettingItem(
+                  title: AppString.termsOfServices,
+                  iconData: Icons.gavel,
+                  onTap: () => Get.toNamed(AppRoutes.termsOfServices),
+                ),
+
+                SettingItem(
+                  title: AppString.privacyPolicy,
+                  iconData: Icons.privacy_tip_outlined,
+                  onTap: () => Get.toNamed(AppRoutes.privacyPolicy),
+                ),
+
+                SettingItem(
+                  title: AppString.deleteAccount,
+                  iconData: Icons.delete_outline_rounded,
+                  textColor: Colors.red,
+                  onTap: () => deletePopUp(
+                    controller: controller.passwordController,
+                    onTap: controller.deleteAccount,
+                    isLoading: controller.isLoading,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+
+    );
+  }
+}
