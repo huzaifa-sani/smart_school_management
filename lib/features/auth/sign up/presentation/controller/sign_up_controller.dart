@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/countries.dart';
 import '../../../../../config/route/app_routes.dart';
@@ -70,8 +70,6 @@ class SignUpController extends GetxController {
 
   /// Sign up user API call
   Future<void> signUpUser() async {
-    Get.toNamed(AppRoutes.verifyUser);
-    return;
     try {
       _setLoading(true);
 
@@ -120,8 +118,6 @@ class SignUpController extends GetxController {
 
   /// Verify OTP API call
   Future<void> verifyOtp() async {
-    Get.offAllNamed(AppRoutes.signIn);
-    return;
     try {
       _setVerifyLoading(true);
       final body = {'otp': otpController.text};

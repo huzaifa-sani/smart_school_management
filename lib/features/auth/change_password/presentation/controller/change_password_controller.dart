@@ -17,8 +17,6 @@ class ChangePasswordController extends GetxController {
 
   ///  change password function
   Future<void> changePasswordRepo() async {
-    Get.back();
-    return;
     isLoading = true;
     update();
     final Map<String, String> body = {

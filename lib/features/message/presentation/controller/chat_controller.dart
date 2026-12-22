@@ -57,7 +57,6 @@ class ChatController extends GetxController {
 
   /// Fetch chats from API
   Future<void> getChats() async {
-    return;
     try {
       if (page == 1) {
         status = Status.loading;

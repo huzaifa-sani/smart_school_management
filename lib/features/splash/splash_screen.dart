@@ -30,7 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
     //   Get.offAllNamed(AppRoutes.onboarding);
     // }
 
-    Get.offAllNamed(AppRoutes.dash_board_Screen);
+    Get.offAllNamed(AppRoutes.dashboardScreen);
   }
 
   @override

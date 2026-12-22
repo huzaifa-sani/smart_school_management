@@ -63,7 +63,6 @@ class ForgetPasswordController extends GetxController {
 
   /// ===================== Forget Password Repo =====================
   Future<void> sendForgetPasswordEmail() async {
-    return;
     try {
       _setLoading(true);
       final response = await apiClient.post(

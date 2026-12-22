@@ -7,10 +7,10 @@ class DashboardScreen extends GetView<DashboardController> {
   const DashboardScreen({super.key});
 
   final List<Widget> screens = const [
-    Center(child: Text("Home Screen")),
-    Center(child: Text("Message Screen")),
-    Center(child: Text("Vew Screen")),
-    Center(child: Text("Profile Screen")),
+    Center(child: Text('Home Screen')),
+    Center(child: Text('Message Screen')),
+    Center(child: Text('Vew Screen')),
+    Center(child: Text('Profile Screen')),
   ];
 
   @override
@@ -31,8 +31,3 @@ class DashboardScreen extends GetView<DashboardController> {
     );
   }
 }
-
-
-
-
-

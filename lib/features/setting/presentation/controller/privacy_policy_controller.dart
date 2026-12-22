@@ -22,7 +22,6 @@ class PrivacyPolicyController extends GetxController {
 
   /// Fetch privacy policy
   Future<void> getPrivacyPolicy() async {
-    return;
     try {
       status = Status.loading;
       update();

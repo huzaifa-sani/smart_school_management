@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
 import 'config/route/app_routes.dart';
 import 'config/scroll_behavior/scroll_behavior.dart';
 import 'config/theme/light_theme.dart';
 import 'config/core/app_wrapper.dart';
 
 class MyApp extends StatelessWidget {
+
   const MyApp({super.key});
 
   @override

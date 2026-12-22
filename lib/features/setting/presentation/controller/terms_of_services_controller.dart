@@ -19,7 +19,6 @@ class TermsOfServicesController extends GetxController {
 
   /// Fetch terms of services
   Future<void> getTermsOfServices() async {
-    return;
     try {
       status = Status.loading;
       update();
