@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:untitled/services/api/api_client.dart';
-
 import 'package:untitled/services/api/multipart_helper.dart';
-
-import '../../../../config/api/api_end_point.dart';
 import '../../../../config/route/app_routes.dart';
 import '../../../../services/api/api_service.dart';
 import '../../../../services/storage/storage_services.dart';
 import '../../../../utils/app_snackbar.dart';
 import '../../../../utils/helpers/other_helper.dart';
+import '../../data/repositories/profile_repository_impl.dart';
+import '../../domain/usecases/update_profile_use_case.dart';
 
 class ProfileController extends GetxController {
   /// Language list
@@ -22,9 +21,16 @@ class ProfileController extends GetxController {
   final nameController = TextEditingController();
   final numberController = TextEditingController();
 
-  final ApiClient apiClient = DioApiClient();
+  late final UpdateProfileUseCase _updateProfileUseCase;
+
+  ProfileController() {
+    final ApiClient apiClient = DioApiClient();
+    final profileRepo = ProfileRepositoryImpl(apiClient);
+    _updateProfileUseCase = UpdateProfileUseCase(profileRepo);
+  }
 
   /// Pick profile image
+
   Future<void> getProfileImage() async {
     image = await OtherHelper.pickImage();
     update();
@@ -59,11 +65,7 @@ class ProfileController extends GetxController {
           ? [MultipartFileItem(fileName: 'image', filePath: image!)]
           : <MultipartFileItem>[];
 
-      final response = await apiClient.multipart(
-        url: ApiEndPoint.user,
-        body: body,
-        files: files,
-      );
+      final response = await _updateProfileUseCase(body: body, files: files);
 
       if (response.statusCode != 200) {
         throw Exception(response.message);
